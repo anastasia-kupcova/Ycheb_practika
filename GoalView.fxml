@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/17.0.2-ea"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.progressdiary.controller.GoalController"
+      spacing="10">
+
+    <padding>
+        <Insets top="10" right="10" bottom="10" left="10"/>
+    </padding>
+
+    <HBox spacing="10">
+        <Label text="Поиск:"/>
+        <TextField fx:id="searchField" promptText="Введите текст для поиска..." prefWidth="300"/>
+
+        <Label text="Фильтр по статусу:"/>
+        <ComboBox fx:id="statusFilterComboBox" prefWidth="150"/>
+
+        <Button text="Обновить" onAction="#handleRefresh"/>
+        <Button text="Статистика" onAction="#handleViewStatistics"/>
+    </HBox>
+
+    <TableView fx:id="goalTable" prefHeight="400">
+        <columns>
+            <TableColumn fx:id="titleColumn" text="Название" prefWidth="250"/>
+            <TableColumn fx:id="progressColumn" text="Прогресс" prefWidth="200"/>
+            <TableColumn fx:id="statusColumn" text="Статус" prefWidth="150"/>
+            <TableColumn fx:id="endDateColumn" text="Дата окончания" prefWidth="150"/>
+        </columns>
+        <columnResizePolicy>
+            <TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/>
+        </columnResizePolicy>
+    </TableView>
+
+    <HBox spacing="10">
+        <Button text="Добавить цель" onAction="#handleAddGoal" prefWidth="150"/>
+        <Button text="Редактировать" onAction="#handleEditGoal" prefWidth="150"/>
+        <Button text="Удалить" onAction="#handleDeleteGoal" prefWidth="150"/>
+        <Button text="Обновить прогресс" onAction="#handleUpdateProgress" prefWidth="150"/>
+        <Button text="Отметить выполненной" onAction="#handleMarkCompleted" prefWidth="150"/>
+    </HBox>
+</VBox>

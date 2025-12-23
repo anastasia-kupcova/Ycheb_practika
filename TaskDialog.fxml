@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox prefHeight="399.0" prefWidth="400" spacing="10" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.progressdiary.controller.TaskDialogController">
+
+    <padding>
+        <Insets bottom="20" left="20" right="20" top="20" />
+    </padding>
+
+    <Label style="-fx-font-size: 16px; -fx-font-weight: bold;" text="Создание задачи" />
+
+    <GridPane hgap="10" vgap="10">
+        <columnConstraints>
+            <ColumnConstraints prefWidth="120" />
+            <ColumnConstraints prefWidth="250" />
+        </columnConstraints>
+
+        <rowConstraints>
+            <RowConstraints prefHeight="30" />
+            <RowConstraints prefHeight="80" />
+            <RowConstraints prefHeight="30" />
+            <RowConstraints prefHeight="30" />
+            <RowConstraints prefHeight="30" />
+            <RowConstraints prefHeight="30" />
+        </rowConstraints>
+
+        <!-- Название -->
+        <Label text="Название*:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+        <TextField fx:id="titleField" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+
+        <!-- Описание -->
+        <Label text="Описание:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+        <TextArea fx:id="descriptionArea" prefRowCount="3" wrapText="true" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+
+        <!-- Категория -->
+        <Label text="Категория:" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+        <ComboBox fx:id="categoryComboBox" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+
+        <!-- Приоритет -->
+        <Label text="Приоритет:" GridPane.columnIndex="0" GridPane.rowIndex="3" />
+        <ComboBox fx:id="priorityComboBox" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+
+        <!-- Дата выполнения -->
+        <Label text="Дата выполнения:" GridPane.columnIndex="0" GridPane.rowIndex="4" />
+        <DatePicker fx:id="dueDatePicker" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+
+        <!-- Повторяемость -->
+        <Label text="Повторяемость:" GridPane.columnIndex="0" GridPane.rowIndex="5" />
+        <ComboBox fx:id="repeatComboBox" GridPane.columnIndex="1" GridPane.rowIndex="5" />
+    </GridPane>
+
+    <HBox alignment="CENTER_RIGHT" spacing="10">
+        <Button fx:id="saveButton" prefHeight="30" prefWidth="80" text="Сохранить" />
+        <Button fx:id="cancelButton" prefHeight="30" prefWidth="80" text="Отмена" />
+    </HBox>
+</VBox>

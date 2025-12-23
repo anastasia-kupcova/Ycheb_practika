@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/17.0.2-ea"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.progressdiary.controller.TaskController"
+      spacing="10">
+
+    <padding>
+        <Insets top="10" right="10" bottom="10" left="10"/>
+    </padding>
+
+    <HBox spacing="10">
+        <Label text="Поиск:"/>
+        <TextField fx:id="searchField" promptText="Введите текст для поиска..." prefWidth="300"/>
+
+        <Label text="Фильтр по дате:"/>
+        <DatePicker fx:id="dateFilterPicker" prefWidth="150"/>
+
+        <Button text="Обновить" onAction="#handleRefresh"/>
+    </HBox>
+
+    <TableView fx:id="taskTable" prefHeight="400">
+        <columns>
+            <TableColumn fx:id="titleColumn" text="Название" prefWidth="300"/>
+            <TableColumn fx:id="statusColumn" text="Статус" prefWidth="150"/>
+        </columns>
+        <columnResizePolicy>
+            <TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/>
+        </columnResizePolicy>
+    </TableView>
+
+    <HBox spacing="10">
+        <Button text="Добавить задачу" onAction="#handleAddTask" prefWidth="150"/>
+        <Button text="Редактировать" onAction="#handleEditTask" prefWidth="150"/>
+        <Button text="Удалить" onAction="#handleDeleteTask" prefWidth="150"/>
+        <Button text="Отметить выполненной" onAction="#handleMarkCompleted" prefWidth="150"/>
+    </HBox>
+</VBox>

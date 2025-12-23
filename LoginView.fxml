@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.ProgressBar?>
+<?import javafx.scene.control.Tab?>
+<?import javafx.scene.control.TabPane?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox alignment="CENTER" spacing="20" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.progressdiary.controller.LoginController">
+
+    <padding>
+        <Insets bottom="20" left="20" right="20" top="20" />
+    </padding>
+
+    <!-- Заголовок -->
+    <VBox alignment="CENTER" spacing="10">
+        <Label style="-fx-font-size: 28px; -fx-font-weight: bold;" text="Дневник прогресса" />
+        <Label style="-fx-text-fill: #666;" text="Добро пожаловать!" />
+    </VBox>
+
+    <!-- Форма входа -->
+    <VBox alignment="CENTER" spacing="15" style="-fx-background-color: white; -fx-padding: 30px; -fx-border-radius: 10px; -fx-border-color: #ddd;">
+
+        <!-- Вкладки Вход/Регистрация -->
+        <TabPane fx:id="authTabPane" prefWidth="350" tabClosingPolicy="UNAVAILABLE">
+            <Tab text="Вход">
+                <VBox spacing="15">
+                    <padding>
+                        <Insets top="20" />
+                    </padding>
+
+                    <!-- Поле ввода логина -->
+                    <VBox spacing="5">
+                        <Label text="Имя пользователя или Email:" />
+                        <TextField fx:id="loginUsernameField" promptText="Введите имя пользователя или email" />
+                    </VBox>
+
+                    <!-- Поле ввода пароля -->
+                    <VBox spacing="5">
+                        <Label text="Пароль:" />
+                        <PasswordField fx:id="loginPasswordField" promptText="Введите пароль" />
+                        <CheckBox fx:id="showPasswordCheckbox" text="Показать пароль" />
+                        <TextField fx:id="loginPasswordVisibleField" managed="false" promptText="Введите пароль" visible="false" />
+                    </VBox>
+
+                    <!-- Кнопка входа -->
+                    <Button fx:id="loginButton" onAction="#handleLogin" prefHeight="40" prefWidth="350" style="-fx-background-color: #4CAF50; -fx-text-fill: white; -fx-font-weight: bold;" text="Войти" />
+
+                    <!-- Ссылка на восстановление пароля -->
+                    <HBox alignment="CENTER" />
+                </VBox>
+            </Tab>
+
+            <Tab text="Регистрация">
+                <VBox spacing="15">
+                    <padding>
+                        <Insets top="20" />
+                    </padding>
+
+                    <!-- Имя пользователя -->
+                    <VBox spacing="5">
+                        <Label text="Имя пользователя*:" />
+                        <TextField fx:id="registerUsernameField" promptText="Придумайте имя пользователя" />
+                        <Label fx:id="usernameErrorLabel" style="-fx-text-fill: red; -fx-font-size: 11px;" />
+                    </VBox>
+
+                    <!-- Email -->
+                    <VBox spacing="5">
+                        <Label text="Email*:" />
+                        <TextField fx:id="registerEmailField" promptText="Введите ваш email" />
+                        <Label fx:id="emailErrorLabel" style="-fx-text-fill: red; -fx-font-size: 11px;" />
+                    </VBox>
+
+                    <!-- Пароль -->
+                    <VBox spacing="5">
+                        <Label text="Пароль*:" />
+                        <PasswordField fx:id="registerPasswordField" promptText="Придумайте пароль" />
+                        <ProgressBar fx:id="passwordStrengthBar" prefWidth="350" />
+                        <Label fx:id="passwordStrengthLabel" style="-fx-font-size: 11px;" />
+                    </VBox>
+
+                    <!-- Подтверждение пароля -->
+                    <VBox spacing="5">
+                        <Label text="Подтверждение пароля*:" />
+                        <PasswordField fx:id="registerConfirmPasswordField" promptText="Повторите пароль" />
+                        <Label fx:id="confirmPasswordErrorLabel" style="-fx-text-fill: red; -fx-font-size: 11px;" />
+                    </VBox>
+
+                    <!-- Кнопка регистрации -->
+                    <Button fx:id="registerButton" onAction="#handleRegister" prefHeight="40" prefWidth="350" style="-fx-background-color: #2196F3; -fx-text-fill: white; -fx-font-weight: bold;" text="Зарегистрироваться" />
+
+                    <!-- Уведомление о правилах -->
+                    <Label style="-fx-font-size: 11px; -fx-text-fill: #666;" text="* Поля обязательны для заполнения" />
+                </VBox>
+            </Tab>
+        </TabPane>
+    </VBox>
+
+    <!-- Футер -->
+    <Label style="-fx-text-fill: #666; -fx-font-size: 12px;" text="© 2025 Дневник прогресса. Все права защищены." />
+</VBox>

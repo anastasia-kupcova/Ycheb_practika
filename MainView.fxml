@@ -1,0 +1,269 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.chart.BarChart?>
+<?import javafx.scene.chart.CategoryAxis?>
+<?import javafx.scene.chart.NumberAxis?>
+<?import javafx.scene.chart.PieChart?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.ProgressBar?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.Slider?>
+<?import javafx.scene.control.Tab?>
+<?import javafx.scene.control.TabPane?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.Rectangle?>
+
+<TabPane fx:id="mainTabPane" tabClosingPolicy="UNAVAILABLE" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.progressdiary.controller.MainController">
+
+    <!-- Вкладка задач -->
+    <Tab text="Задачи">
+        <VBox spacing="10" VBox.vgrow="ALWAYS">
+            <padding>
+                <Insets bottom="10" left="10" right="10" top="10" />
+            </padding>
+
+            <!-- Кнопки управления -->
+            <HBox spacing="10">
+                <Button onAction="#handleCreateTask" prefHeight="30" prefWidth="120" text="Создать задачу" />
+                <Button onAction="#handleEditTask" prefHeight="30" prefWidth="120" text="Редактировать" />
+                <Button onAction="#handleCompleteTask" prefHeight="30" prefWidth="140" text="Выполнить" />
+                <Button onAction="#handleDeleteTask" prefHeight="30" prefWidth="80" style="-fx-background-color: #ffcccc;" text="Удалить" />
+            </HBox>
+
+            <Separator />
+
+            <!-- Фильтры -->
+            <VBox spacing="5">
+                <Label style="-fx-font-weight: bold;" text="Фильтры" />
+                <HBox alignment="CENTER_LEFT" spacing="10">
+                    <Label text="Статус:" />
+                    <ComboBox fx:id="filterStatusComboBox" prefWidth="120" />
+
+                    <Label text="Категория:" />
+                    <ComboBox fx:id="filterCategoryComboBox" prefWidth="150" />
+
+                    <Label text="Приоритет:" />
+                    <ComboBox fx:id="filterPriorityComboBox" prefWidth="120" />
+
+                    <Label text="С:" />
+                    <DatePicker fx:id="filterFromDatePicker" prefWidth="120" />
+
+                    <Label text="По:" />
+                    <DatePicker fx:id="filterToDatePicker" prefWidth="120" />
+
+                    <Button onAction="#handleClearTaskFilters" prefHeight="30" prefWidth="80" text="Сбросить" />
+                </HBox>
+            </VBox>
+
+            <!-- Таблица задач -->
+            <TableView fx:id="taskTableView" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="taskTitleColumn" prefWidth="200" text="Название" />
+                    <TableColumn fx:id="taskCategoryColumn" prefWidth="120" text="Категория" />
+                    <TableColumn fx:id="taskPriorityColumn" prefWidth="100" text="Приоритет" />
+                    <TableColumn fx:id="taskDueDateColumn" prefWidth="120" text="Дата выполнения" />
+                    <TableColumn fx:id="taskStatusColumn" prefWidth="100" text="Статус" />
+                </columns>
+                <columnResizePolicy>
+                    <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
+                </columnResizePolicy>
+            </TableView>
+
+            <Separator />
+
+            <!-- Прогресс дня -->
+            <VBox spacing="5">
+                <Label style="-fx-font-weight: bold;" text="Прогресс дня" />
+                <HBox alignment="CENTER_LEFT" spacing="10">
+                    <ProgressBar fx:id="dayProgressBar" prefWidth="300" />
+                    <Label fx:id="progressLabel" style="-fx-font-weight: bold;" />
+                    <Label fx:id="dayProgressPercentLabel" style="-fx-font-size: 14px; -fx-text-fill: #0076a3;" />
+                </HBox>
+            </VBox>
+        </VBox>
+    </Tab>
+
+    <!-- Вкладка целей -->
+    <Tab text="Цели">
+        <VBox spacing="10" VBox.vgrow="ALWAYS">
+            <padding>
+                <Insets bottom="10" left="10" right="10" top="10" />
+            </padding>
+
+            <HBox spacing="10">
+                <VBox spacing="5">
+                    <Label text="Новая цель" />
+                    <TextField fx:id="goalTitleField" prefWidth="200" promptText="Название*" />
+                    <TextArea fx:id="goalDescriptionArea" prefRowCount="3" prefWidth="200" promptText="Описание" />
+                </VBox>
+
+                <VBox spacing="5">
+                    <Label text="Дата начала" />
+                    <DatePicker fx:id="goalStartDatePicker" />
+
+                    <Label text="Дата окончания" />
+                    <DatePicker fx:id="goalEndDatePicker" />
+
+                    <Label text="Прогресс" />
+                    <HBox alignment="CENTER_LEFT" spacing="10">
+                        <Slider fx:id="goalProgressSlider" max="100" min="0" prefWidth="150" value="0" />
+                        <Label fx:id="goalProgressValueLabel" text="0%" />
+                    </HBox>
+                </VBox>
+
+                <VBox alignment="CENTER" spacing="5">
+                    <Button onAction="#handleAddGoal" prefHeight="30" prefWidth="150" text="Добавить цель" />
+                </VBox>
+            </HBox>
+
+            <Separator />
+
+            <HBox spacing="10">
+                <Button onAction="#handleEditGoal" prefWidth="120" text="Редактировать" />
+                <Button onAction="#handleDeleteGoal" prefWidth="80" style="-fx-background-color: #ffcccc;" text="Удалить" />
+                <Button onAction="#handleCompleteGoal" prefWidth="100" text="Завершить" />
+            </HBox>
+
+            <TableView fx:id="goalTableView" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="goalTitleColumn" prefWidth="200" text="Название" />
+                    <TableColumn fx:id="goalProgressColumn" prefWidth="150" text="Прогресс" />
+                    <TableColumn fx:id="goalStatusColumn" prefWidth="100" text="Статус" />
+                    <TableColumn fx:id="goalEndDateColumn" prefWidth="120" text="Дата окончания" />
+                </columns>
+                <columnResizePolicy>
+                    <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
+                </columnResizePolicy>
+            </TableView>
+        </VBox>
+    </Tab>
+
+    <!-- Вкладка статистики -->
+    <Tab text="Статистика">
+        <ScrollPane fitToHeight="true" fitToWidth="true">
+            <VBox spacing="20">
+                <padding>
+                    <Insets bottom="20" left="20" right="20" top="20" />
+                </padding>
+
+                <!-- Общие показатели -->
+                <VBox spacing="10">
+                    <Label style="-fx-font-size: 16px; -fx-font-weight: bold;" text="Общие показатели" />
+                    <GridPane hgap="20" vgap="10">
+                        <columnConstraints>
+                            <ColumnConstraints prefWidth="250" />
+                            <ColumnConstraints prefWidth="250" />
+                            <ColumnConstraints prefWidth="250" />
+                        </columnConstraints>
+
+                        <rowConstraints>
+                            <RowConstraints prefHeight="30" />
+                            <RowConstraints prefHeight="30" />
+                            <RowConstraints prefHeight="30" />
+                            <RowConstraints prefHeight="30" />
+                        </rowConstraints>
+
+                        <!-- Первая строка -->
+                        <Label style="-fx-font-weight: bold;" text="Задачи:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                        <Label fx:id="totalTasksLabel" text="Всего задач: 0" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+
+                        <Label style="-fx-font-weight: bold;" text="Цели:" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+                        <Label fx:id="totalGoalsLabel" text="Всего целей: 0" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+
+                        <Label style="-fx-font-weight: bold;" text="Продуктивная категория:" GridPane.columnIndex="2" GridPane.rowIndex="0" />
+                        <Label fx:id="productiveCategoryLabel" prefHeight="18.0" prefWidth="350.0" text="Самая продуктивная категория: -" GridPane.columnIndex="2" GridPane.rowIndex="1" />
+
+                        <!-- Вторая строка -->
+                        <Label fx:id="completedTasksLabel" text="Выполнено: 0" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+
+                        <Label fx:id="activeGoalsLabel" text="Активных целей: 0" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+
+                        <Label fx:id="completionRateLabel" text="Процент выполнения: 0%" GridPane.columnIndex="0" GridPane.rowIndex="3" />
+
+                        <Label fx:id="avgProgressLabel" text="Средний прогресс: 0%" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+                    </GridPane>
+                </VBox>
+
+                <Separator />
+
+                <!-- Графики -->
+                <HBox spacing="20">
+                    <VBox spacing="10">
+                        <Label style="-fx-font-size: 14px; -fx-font-weight: bold;" text="Динамика выполнения задач за неделю" />
+                        <BarChart fx:id="weeklyTasksChart" prefHeight="321.0" prefWidth="500">
+                            <xAxis>
+                                <CategoryAxis label="Дни недели" />
+                            </xAxis>
+                            <yAxis>
+                                <NumberAxis label="Количество задач" />
+                            </yAxis>
+                        </BarChart>
+                    </VBox>
+
+                    <VBox spacing="10">
+                        <Label style="-fx-font-size: 14px; -fx-font-weight: bold;" text="Прогресс активных целей" />
+                        <PieChart fx:id="goalsProgressChart" prefHeight="300" prefWidth="400" />
+                        <VBox spacing="5" style="-fx-padding: 10 0 0 0;">
+                            <HBox alignment="CENTER_LEFT" spacing="10">
+                                <Rectangle fill="#4CAF50" height="15" width="15" />
+                                <Label text="Высокий прогресс (&gt;66%)" />
+                            </HBox>
+                            <HBox alignment="CENTER_LEFT" spacing="10">
+                                <Rectangle fill="#FF9800" height="15" width="15" />
+                                <Label text="Средний прогресс (33-66%)" />
+                            </HBox>
+                            <HBox alignment="CENTER_LEFT" spacing="10">
+                                <Rectangle fill="#F44336" height="15" width="15" />
+                                <Label text="Низкий прогресс (&lt;33%)" />
+                            </HBox>
+                        </VBox>
+                    </VBox>
+                </HBox>
+
+                <!-- Кнопки управления -->
+                <HBox spacing="10">
+                    <Button onAction="#handleRefreshStatistics" prefHeight="30" prefWidth="150" text="Обновить статистику" />
+                    <Button onAction="#handleExportToPDF" prefHeight="30" prefWidth="150" text="Экспорт в PDF" />
+                </HBox>
+            </VBox>
+        </ScrollPane>
+    </Tab>
+
+    <!-- Вкладка настроек -->
+    <Tab text="Категории">
+        <VBox spacing="10" VBox.vgrow="ALWAYS">
+            <padding>
+                <Insets bottom="10" left="10" right="10" top="10" />
+            </padding>
+
+            <Label style="-fx-font-weight: bold;" text="Управление категориями" />
+            <HBox spacing="10">
+                <TextField fx:id="newCategoryField" prefWidth="200" promptText="Новая категория" />
+                <Button fx:id="addCategoryButton" prefWidth="150" text="Добавить категорию" />
+                <Button fx:id="deleteCategoryButton" prefWidth="150" style="-fx-background-color: #ffcccc;" text="Удалить категорию" />
+            </HBox>
+
+            <ListView fx:id="categoriesListView" prefHeight="200" prefWidth="300" />
+
+            <Separator />
+
+            <VBox spacing="5">
+                <HBox spacing="10" />
+            </VBox>
+        </VBox>
+    </Tab>
+</TabPane>
